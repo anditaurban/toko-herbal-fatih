@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Toko Herbal Fatih</title>
+    
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .step-indicator.active {
+            background-color: #10b981;
+            color: white;
+        }
+        
+        .step-indicator.completed {
+            background-color: #059669;
+            color: white;
+        }
+        
+        .payment-method.active {
+            border-color: #10b981;
+            border-width: 2px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navbar (sama dengan index.html) -->
+    <!-- Copy navbar dari index.html di sini -->
+
+    <!-- Header -->
+    <section class="bg-emerald-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div>
+                    <h1 class="text-4xl font-bold mb-2">Checkout</h1>
+                    <p class="text-emerald-200">Lengkapi data dan lakukan pembayaran</p>
+                </div>
+                <div class="mt-4 md:mt-0">
+                    <nav class="flex space-x-2">
+                        <a href="index.html" class="text-emerald-200 hover:text-white">Beranda</a>
+                        <span>/</span>
+                        <a href="keranjang.html" class="text-emerald-200 hover:text-white">Keranjang</a>
+                        <span>/</span>
+                        <span class="text-white font-medium">Checkout</span>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Steps -->
+    <section class="py-8 bg-white shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-center">
+                <div class="flex items-center">
+                    <div class="step-indicator completed w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold">
+                        1
+                    </div>
+                    <div class="mx-4 text-emerald-600 font-medium">Keranjang</div>
+                    <div class="h-1 w-20 bg-emerald-600"></div>
+                    
+                    <div class="step-indicator active w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold">
+                        2
+                    </div>
+                    <div class="mx-4 text-emerald-600 font-medium">Checkout</div>
+                    <div class="h-1 w-20 bg-gray-300"></div>
+                    
+                    <div class="step-indicator w-10 h-10 rounded-full bg-gray-300 text-gray-500 flex items-center justify-center font-bold">
+                        3
+                    </div>
+                    <div class="mx-4 text-gray-500">Selesai</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Content -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <form id="checkout-form">
+                <div class="flex flex-col lg:flex-row gap-8">
+                    <!-- Left Column: Shipping & Payment -->
+                    <div class="lg:w-2/3">
+                        <!-- Shipping Information -->
+                        <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+                            <h3 class="text-xl font-bold mb-6">
+                                <i class="fas fa-shipping-fast mr-2"></i>Informasi Pengiriman
+                            </h3>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-gray-700 mb-2">Nama Lengkap <span class="text-red-500">*</span></label>
+                                    <input type="text" id="full-name" required
+                                           class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-2">Nomor HP <span class="text-red-500">*</span></label>
+                                    <input type="tel" id="phone" required
+                                           class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                </div>
+                                
+                                <div class="md:col-span-2">
+                                    <label class="block text-gray-700 mb-2">Alamat Lengkap <span class="text-red-500">*</span></label>
+                                    <textarea id="address" rows="3" required
+                                              class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-2">Provinsi <span class="text-red-500">*</span></label>
+                                    <select id="province" required
+                                            class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                        <option value="">Pilih Provinsi</option>
+                                        <option value="jakarta">DKI Jakarta</option>
+                                        <option value="jawa-barat">Jawa Barat</option>
+                                        <option value="jawa-tengah">Jawa Tengah</option>
+                                        <option value="jawa-timur">Jawa Timur</option>
+                                        <option value="banten">Banten</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-2">Kota <span class="text-red-500">*</span></label>
+                                    <select id="city" required
+                                            class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                        <option value="">Pilih Kota</option>
+                                        <option value="jakarta-selatan">Jakarta Selatan</option>
+                                        <option value="jakarta-pusat">Jakarta Pusat</option>
+                                        <option value="bandung">Bandung</option>
+                                        <option value="surabaya">Surabaya</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-2">Kode Pos</label>
+                                    <input type="text" id="postal-code"
+                                           class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-2">Kurir <span class="text-red-500">*</span></label>
+                                    <div class="grid grid-cols-3 gap-3">
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="shipping" value="jne" class="hidden">
+                                            <div class="border border-gray-300 p-4 rounded-lg text-center hover:border-emerald-500 shipping-method">
+                                                <div class="font-bold mb-1">JNE</div>
+                                                <div class="text-sm text-gray-600">Rp 15.000</div>
+                                                <div class="text-xs text-gray-500">2-3 hari</div>
+                                            </div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="shipping" value="tiki" class="hidden">
+                                            <div class="border border-gray-300 p-4 rounded-lg text-center hover:border-emerald-500 shipping-method">
+                                                <div class="font-bold mb-1">TIKI</div>
+                                                <div class="text-sm text-gray-600">Rp 18.000</div>
+                                                <div class="text-xs text-gray-500">1-2 hari</div>
+                                            </div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="shipping" value="jnt" class="hidden">
+                                            <div class="border border-gray-300 p-4 rounded-lg text-center hover:border-emerald-500 shipping-method">
+                                                <div class="font-bold mb-1">J&T</div>
+                                                <div class="text-sm text-gray-600">Rp 12.000</div>
+                                                <div class="text-xs text-gray-500">3-4 hari</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Payment Method -->
+                        <div class="bg-white rounded-xl shadow-md p-6">
+                            <h3 class="text-xl font-bold mb-6">
+                                <i class="fas fa-credit-card mr-2"></i>Metode Pembayaran
+                            </h3>
+                            
+                            <div class="space-y-4">
+                                <label class="block cursor-pointer">
+                                    <input type="radio" name="payment" value="bank-transfer" class="hidden" checked>
+                                    <div class="payment-method border border-gray-300 p-4 rounded-lg hover:border-emerald-500">
+                                        <div class="flex items-center">
+                                            <div class="w-8 h-8 rounded-full border-2 border-emerald-500 flex items-center justify-center mr-4">
+                                                <div class="w-4 h-4 rounded-full bg-emerald-500"></div>
+                                            </div>
+                                            <div class="flex-grow">
+                                                <div class="font-bold">Transfer Bank</div>
+                                                <div class="text-sm text-gray-600">Transfer manual ke rekening bank kami</div>
+                                            </div>
+                                            <div class="text-emerald-600">
+                                                <i class="fas fa-chevron-down"></i>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mt-4 pl-12 hidden bank-details">
+                                            <div class="bg-gray-50 p-4 rounded-lg">
+                                                <div class="mb-3">
+                                                    <div class="font-bold text-gray-700 mb-1">Bank BCA</div>
+                                                    <div class="text-lg font-bold">123-456-7890</div>
+                                                    <div class="text-gray-600">a.n. Toko Herbal Fatih</div>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <div class="font-bold text-gray-700 mb-1">Bank BRI</div>
+                                                    <div class="text-lg font-bold">987-654-3210</div>
+                                                    <div class="text-gray-600">a.n. Toko Herbal Fatih</div>
+                                                </div>
+                                                <p class="text-sm text-gray-600">
+                                                    <i class="fas fa-info-circle mr-1"></i>
+                                                    Upload bukti transfer setelah melakukan pembayaran
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </label>
+                                
+                                <label class="block cursor-pointer">
+                                    <input type="radio" name="payment" value="qris" class="hidden">
+                                    <div class="payment-method border border-gray-300 p-4 rounded-lg hover:border-emerald-500">
+                                        <div class="flex items-center">
+                                            <div class="w-8 h-8 rounded-full border-2 border-gray-300 flex items-center justify-center mr-4">
+                                                <div class="w-4 h-4 rounded-full bg-white"></div>
+                                            </div>
+                                            <div class="flex-grow">
+                                                <div class="font-bold">QRIS</div>
+                                                <div class="text-sm text-gray-600">Scan QR code untuk pembayaran instan</div>
+                                            </div>
+                                            <div class="text-emerald-600">
+                                                <i class="fas fa-chevron-down"></i>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mt-4 pl-12 hidden bank-details">
+                                            <div class="bg-gray-50 p-4 rounded-lg text-center">
+                                                <div class="mb-3">
+                                                    <div class="font-bold text-gray-700 mb-2">Scan QR Code berikut:</div>
+                                                    <div class="bg-white p-4 inline-block rounded-lg">
+                                                        <!-- Placeholder for QR code -->
+                                                        <div class="w-48 h-48 bg-gray-200 flex items-center justify-center">
+                                                            <span class="text-gray-500">QR Code akan muncul setelah pemesanan</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </label>
+                                
+                                <label class="block cursor-pointer">
+                                    <input type="radio" name="payment" value="cod" class="hidden">
+                                    <div class="payment-method border border-gray-300 p-4 rounded-lg hover:border-emerald-500">
+                                        <div class="flex items-center">
+                                            <div class="w-8 h-8 rounded-full border-2 border-gray-300 flex items-center justify-center mr-4">
+                                                <div class="w-4 h-4 rounded-full bg-white"></div>
+                                            </div>
+                                            <div class="flex-grow">
+                                                <div class="font-bold">Cash on Delivery (COD)</div>
+                                                <div class="text-sm text-gray-600">Bayar saat barang sampai</div>
+                                            </div>
+                                            <div class="text-emerald-600">
+                                                <i class="fas fa-chevron-down"></i>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mt-4 pl-12 hidden bank-details">
+                                            <div class="bg-gray-50 p-4 rounded-lg">
+                                                <p class="text-sm text-gray-600">
+                                                    <i class="fas fa-info-circle mr-1"></i>
+                                                    Pembayaran dilakukan langsung ke kurir saat barang diterima. 
+                                                    Biaya tambahan Rp 5.000 akan dikenakan.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Column: Order Summary -->
+                    <div class="lg:w-1/3">
+                        <div class="bg-white rounded-xl shadow-md p-6 sticky top-24">
+                            <h3 class="text-xl font-bold mb-6">Ringkasan Pesanan</h3>
+                            
+                            <!-- Order Items -->
+                            <div id="checkout-items" class="mb-6 max-h-64 overflow-y-auto">
+                                <!-- Order items will be loaded here -->
+                            </div>
+                            
+                            <!-- Order Summary -->
+                            <div class="space-y-3 mb-6">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Subtotal</span>
+                                    <span id="checkout-subtotal" class="font-bold">Rp 0</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Diskon</span>
+                                    <span id="checkout-discount" class="text-emerald-600 font-bold">-Rp 0</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Ongkos Kirim</span>
+                                    <span id="checkout-shipping" class="font-bold">Rp 15.000</span>
+                                </div>
+                                <div class="border-t border-gray-200 pt-3">
+                                    <div class="flex justify-between text-lg">
+                                        <span class="font-bold">Total</span>
+                                        <span id="checkout-total" class="text-emerald-600 font-bold text-2xl">Rp 0</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Terms & Conditions -->
+                            <div class="mb-6">
+                                <label class="flex items-start">
+                                    <input type="checkbox" id="terms" required
+                                           class="mt-1 mr-3">
+                                    <span class="text-sm text-gray-600">
+                                        Saya setuju dengan 
+                                        <a href="#" class="text-emerald-600 hover:underline">Syarat dan Ketentuan</a>
+                                        serta 
+                                        <a href="#" class="text-emerald-600 hover:underline">Kebijakan Privasi</a>
+                                        Toko Herbal Fatih
+                                    </span>
+                                </label>
+                            </div>
+                            
+                            <!-- Submit Button -->
+                            <button type="submit" 
+                                    class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 rounded-lg text-center transition duration-300 mb-4">
+                                <i class="fas fa-lock mr-2"></i>Buat Pesanan
+                            </button>
+                            
+                            <p class="text-center text-sm text-gray-600">
+                                <i class="fas fa-shield-alt mr-1"></i>
+                                Pembayaran aman dan terenkripsi
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer (sama dengan index.html) -->
+    <!-- Copy footer dari index.html di sini -->
+
+    <!-- JavaScript -->
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/checkout.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load checkout items
+            loadCheckoutItems();
+            
+            // Mobile menu toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            if (mobileMenuButton) {
+                mobileMenuButton.addEventListener('click', function() {
+                    const menu = document.getElementById('mobile-menu');
+                    menu.classList.toggle('hidden');
+                });
+            }
+            
+            // Shipping method selection
+            document.querySelectorAll('.shipping-method').forEach(element => {
+                element.addEventListener('click', function() {
+                    // Remove active class from all shipping methods
+                    document.querySelectorAll('.shipping-method').forEach(el => {
+                        el.classList.remove('border-emerald-500');
+                        el.classList.add('border-gray-300');
+                    });
+                    
+                    // Add active class to clicked method
+                    this.classList.remove('border-gray-300');
+                    this.classList.add('border-emerald-500');
+                    
+                    // Update shipping cost
+                    const shippingCost = parseInt(this.querySelector('.text-sm').textContent.replace('Rp ', '').replace('.', ''));
+                    updateShippingCost(shippingCost);
+                });
+            });
+            
+            // Payment method selection
+            document.querySelectorAll('input[name="payment"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    // Remove active class from all payment methods
+                    document.querySelectorAll('.payment-method').forEach(el => {
+                        el.classList.remove('active');
+                        el.querySelector('.w-8').classList.remove('border-emerald-500');
+                        el.querySelector('.w-8').classList.add('border-gray-300');
+                        el.querySelector('.w-4').classList.remove('bg-emerald-500');
+                        el.querySelector('.w-4').classList.add('bg-white');
+                    });
+                    
+                    // Add active class to selected payment method
+                    const parent = this.closest('.payment-method');
+                    parent.classList.add('active');
+                    parent.querySelector('.w-8').classList.remove('border-gray-300');
+                    parent.querySelector('.w-8').classList.add('border-emerald-500');
+                    parent.querySelector('.w-4').classList.remove('bg-white');
+                    parent.querySelector('.w-4').classList.add('bg-emerald-500');
+                    
+                    // Show/hide payment details
+                    document.querySelectorAll('.bank-details').forEach(details => {
+                        details.classList.add('hidden');
+                    });
+                    
+                    const details = parent.querySelector('.bank-details');
+                    if (details) {
+                        details.classList.remove('hidden');
+                    }
+                });
+            });
+            
+            // Toggle payment details
+            document.querySelectorAll('.payment-method .fa-chevron-down').forEach(icon => {
+                icon.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const details = this.closest('.payment-method').querySelector('.bank-details');
+                    details.classList.toggle('hidden');
+                    
+                    // Toggle icon
+                    if (details.classList.contains('hidden')) {
+                        this.classList.remove('fa-chevron-up');
+                        this.classList.add('fa-chevron-down');
+                    } else {
+                        this.classList.remove('fa-chevron-down');
+                        this.classList.add('fa-chevron-up');
+                    }
+                });
+            });
+            
+            // Form submission
+            document.getElementById('checkout-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validate form
+                if (validateCheckoutForm()) {
+                    // Process order
+                    processOrder();
+                }
+            });
+            
+            // Update cart count
+            updateCartCount();
+        });
+        
+        // Load checkout items function
+        function loadCheckoutItems() {
+            const cart = getCart();
+            const container = document.getElementById('checkout-items');
+            
+            container.innerHTML = '';
+            
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8">
+                        <i class="fas fa-shopping-cart text-4xl text-gray-300 mb-4"></i>
+                        <p class="text-gray-600">Keranjang kosong</p>
+                        <a href="produk.html" class="text-emerald-600 hover:underline mt-2 inline-block">
+                            Mulai belanja
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+            
+            let subtotal = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                
+                const itemElement = document.createElement('div');
+                itemElement.className = 'flex items-center mb-4 pb-4 border-b border-gray-200';
+                itemElement.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded-lg">
+                    <div class="ml-4 flex-grow">
+                        <h4 class="font-bold text-sm">${item.name}</h4>
+                        <div class="flex justify-between mt-1">
+                            <span class="text-gray-600 text-sm">${item.quantity} x Rp ${item.price.toLocaleString('id-ID')}</span>
+                            <span class="font-bold">Rp ${itemTotal.toLocaleString('id-ID')}</span>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(itemElement);
+            });
+            
+            const shipping = 15000;
+            const total = subtotal + shipping;
+            
+            document.getElementById('checkout-subtotal').textContent = `Rp ${subtotal.toLocaleString('id-ID')}`;
+            document.getElementById('checkout-total').textContent = `Rp ${total.toLocaleString('id-ID')}`;
+        }
+        
+        // Update shipping cost function
+        function updateShippingCost(cost) {
+            const subtotalText = document.getElementById('checkout-subtotal').textContent;
+            const subtotal = parseInt(subtotalText.replace('Rp ', '').replace('.', ''));
+            
+            const total = subtotal + cost;
+            
+            document.getElementById('checkout-shipping').textContent = `Rp ${cost.toLocaleString('id-ID')}`;
+            document.getElementById('checkout-total').textContent = `Rp ${total.toLocaleString('id-ID')}`;
+        }
+        
+        // Validate checkout form function
+        function validateCheckoutForm() {
+            const requiredFields = [
+                'full-name',
+                'phone',
+                'address',
+                'province',
+                'city'
+            ];
+            
+            let isValid = true;
+            
+            requiredFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (!field.value.trim()) {
+                    field.classList.add('border-red-500');
+                    isValid = false;
+                } else {
+                    field.classList.remove('border-red-500');
+                }
+            });
+            
+            // Check shipping method
+            const shippingSelected = document.querySelector('input[name="shipping"]:checked');
+            if (!shippingSelected) {
+                alert('Pilih metode pengiriman terlebih dahulu!');
+                isValid = false;
+            }
+            
+            // Check terms and conditions
+            const terms = document.getElementById('terms');
+            if (!terms.checked) {
+                alert('Anda harus menyetujui Syarat dan Ketentuan!');
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+        
+        // Process order function
+        function processOrder() {
+            // Get form data
+            const orderData = {
+                customer: {
+                    name: document.getElementById('full-name').value,
+                    phone: document.getElementById('phone').value,
+                    address: document.getElementById('address').value,
+                    province: document.getElementById('province').value,
+                    city: document.getElementById('city').value,
+                    postalCode: document.getElementById('postal-code').value
+                },
+                shipping: document.querySelector('input[name="shipping"]:checked').value,
+                payment: document.querySelector('input[name="payment"]:checked').value,
+                items: getCart(),
+                subtotal: document.getElementById('checkout-subtotal').textContent,
+                shippingCost: document.getElementById('checkout-shipping').textContent,
+                total: document.getElementById('checkout-total').textContent,
+                orderDate: new Date().toLocaleString('id-ID'),
+                orderId: 'HF' + Date.now().toString().slice(-8)
+            };
+            
+            // Save order to localStorage
+            saveOrder(orderData);
+            
+            // Clear cart
+            clearCart();
+            
+            // Redirect to thank you page
+            window.location.href = 'thank-you.html?order=' + orderData.orderId;
+        }
+        
+        // Save order function
+        function saveOrder(order) {
+            const orders = JSON.parse(localStorage.getItem('herbal_fatih_orders') || '[]');
+            orders.push(order);
+            localStorage.setItem('herbal_fatih_orders', JSON.stringify(orders));
+        }
+    </script>
+</body>
+</html>

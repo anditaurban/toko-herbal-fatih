@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang Belanja - Toko Herbal Fatih</title>
+    
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .cart-item {
+            transition: all 0.3s ease;
+        }
+        
+        .remove-item {
+            transition: color 0.3s ease;
+        }
+        
+        .quantity-btn {
+            transition: background-color 0.3s ease;
+        }
+        
+        .empty-cart {
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navbar (sama dengan index.html) -->
+    <!-- Copy navbar dari index.html di sini -->
+
+    <!-- Header -->
+    <section class="bg-emerald-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div>
+                    <h1 class="text-4xl font-bold mb-2">Keranjang Belanja</h1>
+                    <p class="text-emerald-200">Produk yang telah Anda tambahkan ke keranjang</p>
+                </div>
+                <div class="mt-4 md:mt-0">
+                    <nav class="flex space-x-2">
+                        <a href="index.html" class="text-emerald-200 hover:text-white">Beranda</a>
+                        <span>/</span>
+                        <a href="produk.html" class="text-emerald-200 hover:text-white">Produk</a>
+                        <span>/</span>
+                        <span class="text-white font-medium">Keranjang</span>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Content -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <div id="cart-empty" class="hidden">
+                <div class="empty-cart bg-white rounded-xl shadow-md p-12 text-center">
+                    <div class="w-24 h-24 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-shopping-cart text-emerald-600 text-4xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">Keranjang Belanja Kosong</h2>
+                    <p class="text-gray-600 mb-8 max-w-md mx-auto">
+                        Anda belum menambahkan produk ke keranjang belanja. Yuk, jelajahi produk herbal kami yang menyehatkan!
+                    </p>
+                    <a href="produk.html" class="inline-flex items-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-8 rounded-lg transition duration-300">
+                        <i class="fas fa-store mr-2"></i>Mulai Belanja
+                    </a>
+                </div>
+            </div>
+            
+            <div id="cart-content" class="hidden">
+                <div class="flex flex-col lg:flex-row gap-8">
+                    <!-- Cart Items -->
+                    <div class="lg:w-2/3">
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden mb-6">
+                            <div class="bg-emerald-50 p-4 border-b border-gray-200">
+                                <h3 class="text-xl font-bold text-gray-800">
+                                    <i class="fas fa-shopping-cart mr-2"></i>Produk dalam Keranjang
+                                </h3>
+                            </div>
+                            <div id="cart-items-container" class="p-4">
+                                <!-- Cart items will be loaded here -->
+                            </div>
+                        </div>
+                        
+                        <!-- Coupon Code -->
+                        <div class="bg-white rounded-xl shadow-md p-6">
+                            <h3 class="text-xl font-bold mb-4">Gunakan Kode Promo</h3>
+                            <div class="flex">
+                                <input type="text" id="coupon-code" placeholder="Masukkan kode promo" 
+                                       class="flex-grow p-3 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <button id="apply-coupon" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 rounded-r-lg transition duration-300">
+                                    Terapkan
+                                </button>
+                            </div>
+                            <div class="mt-4">
+                                <p class="text-sm text-gray-600">Kode promo yang tersedia:</p>
+                                <div class="flex flex-wrap gap-2 mt-2">
+                                    <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-sm">HERBAL10</span>
+                                    <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-sm">DISKON20</span>
+                                    <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-sm">GRATISONGKIR</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Order Summary -->
+                    <div class="lg:w-1/3">
+                        <div class="bg-white rounded-xl shadow-md p-6 sticky top-24">
+                            <h3 class="text-xl font-bold mb-6">Ringkasan Pesanan</h3>
+                            
+                            <div class="space-y-4 mb-6">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Subtotal</span>
+                                    <span id="subtotal" class="font-bold">Rp 0</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Diskon</span>
+                                    <span id="discount" class="text-emerald-600 font-bold">-Rp 0</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Ongkos Kirim</span>
+                                    <span id="shipping" class="font-bold">Rp 15.000</span>
+                                </div>
+                                <div class="border-t border-gray-200 pt-4">
+                                    <div class="flex justify-between text-lg">
+                                        <span class="font-bold">Total</span>
+                                        <span id="total" class="text-emerald-600 font-bold text-2xl">Rp 0</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <a href="checkout.html" id="checkout-btn" class="block w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 rounded-lg text-center transition duration-300 mb-4">
+                                <i class="fas fa-credit-card mr-2"></i>Lanjut ke Pembayaran
+                            </a>
+                            
+                            <a href="produk.html" class="block w-full bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-4 rounded-lg text-center transition duration-300">
+                                <i class="fas fa-arrow-left mr-2"></i>Lanjut Belanja
+                            </a>
+                            
+                            <div class="mt-6 pt-6 border-t border-gray-200">
+                                <h4 class="font-bold mb-3">Metode Pembayaran</h4>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <div class="border border-gray-300 p-2 rounded text-center">
+                                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Bank_Central_Asia.svg" alt="BCA" class="h-6 mx-auto">
+                                    </div>
+                                    <div class="border border-gray-300 p-2 rounded text-center">
+                                        <span class="font-bold text-green-600">BRI</span>
+                                    </div>
+                                    <div class="border border-gray-300 p-2 rounded text-center">
+                                        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e0/QRIS_Logo.svg" alt="QRIS" class="h-6 mx-auto">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommended Products -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8">Produk Rekomendasi</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Add recommended products here (similar to index.html) -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (sama dengan index.html) -->
+    <!-- Copy footer dari index.html di sini -->
+
+    <!-- JavaScript -->
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/main.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load cart and display
+            loadCartPage();
+            
+            // Mobile menu toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            if (mobileMenuButton) {
+                mobileMenuButton.addEventListener('click', function() {
+                    const menu = document.getElementById('mobile-menu');
+                    menu.classList.toggle('hidden');
+                });
+            }
+            
+            // Apply coupon
+            const applyCouponBtn = document.getElementById('apply-coupon');
+            if (applyCouponBtn) {
+                applyCouponBtn.addEventListener('click', function() {
+                    const couponCode = document.getElementById('coupon-code').value;
+                    if (couponCode === 'HERBAL10') {
+                        alert('Kode promo berhasil diterapkan! Diskon 10% diberikan.');
+                        applyDiscount(0.1); // 10% discount
+                    } else if (couponCode === 'DISKON20') {
+                        alert('Kode promo berhasil diterapkan! Diskon 20% diberikan.');
+                        applyDiscount(0.2); // 20% discount
+                    } else if (couponCode === 'GRATISONGKIR') {
+                        alert('Kode promo berhasil diterapkan! Gratis ongkir diberikan.');
+                        applyFreeShipping();
+                    } else {
+                        alert('Kode promo tidak valid!');
+                    }
+                });
+            }
+            
+            // Apply discount function
+            function applyDiscount(percentage) {
+                const subtotal = getSubtotal();
+                const discount = subtotal * percentage;
+                const shipping = 15000;
+                const total = subtotal - discount + shipping;
+                
+                document.getElementById('discount').textContent = `-Rp ${discount.toLocaleString('id-ID')}`;
+                document.getElementById('total').textContent = `Rp ${total.toLocaleString('id-ID')}`;
+            }
+            
+            // Apply free shipping function
+            function applyFreeShipping() {
+                const subtotal = getSubtotal();
+                const discountElement = document.getElementById('discount');
+                const discountText = discountElement.textContent;
+                const discount = discountText === '-Rp 0' ? 0 : parseInt(discountText.replace('-Rp ', '').replace('.', ''));
+                
+                const total = subtotal - discount;
+                
+                document.getElementById('shipping').textContent = 'Rp 0';
+                document.getElementById('total').textContent = `Rp ${total.toLocaleString('id-ID')}`;
+            }
+            
+            // Get subtotal function
+            function getSubtotal() {
+                const subtotalText = document.getElementById('subtotal').textContent;
+                return parseInt(subtotalText.replace('Rp ', '').replace('.', ''));
+            }
+        });
+        
+        // Load cart page function
+        function loadCartPage() {
+            const cart = getCart();
+            
+            if (cart.length === 0) {
+                document.getElementById('cart-empty').classList.remove('hidden');
+                document.getElementById('cart-content').classList.add('hidden');
+            } else {
+                document.getElementById('cart-empty').classList.add('hidden');
+                document.getElementById('cart-content').classList.remove('hidden');
+                
+                renderCartItems();
+                updateCartSummary();
+            }
+            
+            updateCartCount();
+        }
+        
+        // Render cart items function
+        function renderCartItems() {
+            const cart = getCart();
+            const container = document.getElementById('cart-items-container');
+            
+            container.innerHTML = '';
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item flex flex-col md:flex-row items-center border-b border-gray-200 py-6';
+                cartItem.dataset.id = item.id;
+                cartItem.innerHTML = `
+                    <div class="flex items-center w-full md:w-auto mb-4 md:mb-0">
+                        <img src="${item.image}" alt="${item.name}" class="w-20 h-20 object-cover rounded-lg">
+                        <div class="ml-4">
+                            <h4 class="font-bold text-lg">${item.name}</h4>
+                            <p class="text-emerald-600 font-bold">Rp ${item.price.toLocaleString('id-ID')}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between w-full md:w-auto md:flex-grow md:justify-end">
+                        <div class="flex items-center">
+                            <button class="quantity-btn bg-gray-200 text-gray-800 w-8 h-8 rounded-l-lg hover:bg-gray-300" onclick="decreaseQuantity('${item.id}')">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <span class="quantity-display w-12 h-8 flex items-center justify-center border-t border-b border-gray-300">${item.quantity}</span>
+                            <button class="quantity-btn bg-gray-200 text-gray-800 w-8 h-8 rounded-r-lg hover:bg-gray-300" onclick="increaseQuantity('${item.id}')">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="ml-6">
+                            <span class="font-bold text-lg">Rp ${itemTotal.toLocaleString('id-ID')}</span>
+                        </div>
+                        
+                        <button class="remove-item ml-6 text-red-500 hover:text-red-700" onclick="removeFromCart('${item.id}')">
+                            <i class="fas fa-trash text-xl"></i>
+                        </button>
+                    </div>
+                `;
+                
+                container.appendChild(cartItem);
+            });
+        }
+        
+        // Update cart summary function
+        function updateCartSummary() {
+            const cart = getCart();
+            let subtotal = 0;
+            
+            cart.forEach(item => {
+                subtotal += item.price * item.quantity;
+            });
+            
+            const shipping = 15000;
+            const total = subtotal + shipping;
+            
+            document.getElementById('subtotal').textContent = `Rp ${subtotal.toLocaleString('id-ID')}`;
+            document.getElementById('total').textContent = `Rp ${total.toLocaleString('id-ID')}`;
+        }
+        
+        // Quantity functions
+        function increaseQuantity(productId) {
+            const cart = getCart();
+            const item = cart.find(item => item.id === productId);
+            
+            if (item) {
+                item.quantity++;
+                saveCart(cart);
+                renderCartItems();
+                updateCartSummary();
+                updateCartCount();
+            }
+        }
+        
+        function decreaseQuantity(productId) {
+            const cart = getCart();
+            const itemIndex = cart.findIndex(item => item.id === productId);
+            
+            if (itemIndex !== -1) {
+                if (cart[itemIndex].quantity > 1) {
+                    cart[itemIndex].quantity--;
+                } else {
+                    cart.splice(itemIndex, 1);
+                }
+                
+                saveCart(cart);
+                loadCartPage(); // Reload the page to handle empty cart
+            }
+        }
+        
+        function removeFromCart(productId) {
+            if (confirm('Apakah Anda yakin ingin menghapus produk ini dari keranjang?')) {
+                const cart = getCart();
+                const itemIndex = cart.findIndex(item => item.id === productId);
+                
+                if (itemIndex !== -1) {
+                    cart.splice(itemIndex, 1);
+                    saveCart(cart);
+                    loadCartPage(); // Reload the page
+                }
+            }
+        }
+    </script>
+</body>
+</html>

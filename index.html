@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Herbal Fatih - Sehat Alami dengan Ramuan Nusantara</title>
+    
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(16, 185, 129, 0.9), rgba(5, 150, 105, 0.8)), 
+                        url('assets/images/hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .cart-item {
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .testimonial-card {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navbar -->
+    <nav class="bg-emerald-800 text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center space-x-3">
+                    <div class="bg-white p-2 rounded-lg">
+                        <i class="fas fa-leaf text-emerald-600 text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold">Herbal Fatih</h1>
+                        <p class="text-emerald-200 text-xs">Sehat Alami Nusantara</p>
+                    </div>
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="hover:text-emerald-200 font-medium">
+                        <i class="fas fa-home mr-2"></i>Beranda
+                    </a>
+                    <a href="produk.html" class="hover:text-emerald-200 font-medium">
+                        <i class="fas fa-store mr-2"></i>Produk
+                    </a>
+                    <a href="#testimoni" class="hover:text-emerald-200 font-medium">
+                        <i class="fas fa-comments mr-2"></i>Testimoni
+                    </a>
+                    <a href="#tentang" class="hover:text-emerald-200 font-medium">
+                        <i class="fas fa-info-circle mr-2"></i>Tentang
+                    </a>
+                    
+                    <!-- Cart Icon -->
+                    <a href="keranjang.html" class="relative hover:text-emerald-200">
+                        <i class="fas fa-shopping-cart text-2xl"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">0</span>
+                    </a>
+                    
+                    <!-- User Icon -->
+                    <div class="relative group">
+                        <button class="bg-emerald-700 p-2 rounded-full hover:bg-emerald-600">
+                            <i class="fas fa-user text-xl"></i>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-48 bg-white text-gray-800 rounded-lg shadow-xl hidden group-hover:block">
+                            <a href="#" class="block px-4 py-3 hover:bg-gray-100">
+                                <i class="fas fa-user-circle mr-2"></i>Akun Saya
+                            </a>
+                            <a href="#" class="block px-4 py-3 hover:bg-gray-100">
+                                <i class="fas fa-history mr-2"></i>Riwayat Belanja
+                            </a>
+                            <a href="#" class="block px-4 py-3 hover:bg-gray-100 text-red-600">
+                                <i class="fas fa-sign-out-alt mr-2"></i>Keluar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="md:hidden">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="md:hidden hidden pb-4 border-t border-emerald-700 mt-2 pt-4">
+                <a href="index.html" class="block py-3 hover:text-emerald-200">
+                    <i class="fas fa-home mr-3"></i>Beranda
+                </a>
+                <a href="produk.html" class="block py-3 hover:text-emerald-200">
+                    <i class="fas fa-store mr-3"></i>Produk
+                </a>
+                <a href="#testimoni" class="block py-3 hover:text-emerald-200">
+                    <i class="fas fa-comments mr-3"></i>Testimoni
+                </a>
+                <a href="#tentang" class="block py-3 hover:text-emerald-200">
+                    <i class="fas fa-info-circle mr-3"></i>Tentang
+                </a>
+                <a href="keranjang.html" class="block py-3 hover:text-emerald-200">
+                    <i class="fas fa-shopping-cart mr-3"></i>Keranjang
+                    <span id="cart-count-mobile" class="bg-red-500 text-white rounded-full px-2 py-1 text-xs ml-2">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg text-white py-16 md:py-24">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <span class="bg-emerald-700 text-emerald-100 px-4 py-1 rounded-full text-sm font-medium">
+                        <i class="fas fa-star mr-2"></i>100% Alami & Halal
+                    </span>
+                    <h2 class="text-4xl md:text-5xl font-bold mt-6 mb-4 leading-tight">
+                        Sehat Alami dengan <span class="text-yellow-300">Ramuan Nusantara</span>
+                    </h2>
+                    <p class="text-lg mb-8 text-emerald-100">
+                        Temukan berbagai produk herbal berkualitas tinggi untuk kesehatan Anda dan keluarga. Dibuat dari bahan alami pilihan dengan resep turun-temurun.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="produk.html" class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-3 px-8 rounded-lg text-center transition duration-300">
+                            <i class="fas fa-shopping-bag mr-2"></i>Belanja Sekarang
+                        </a>
+                        <a href="#produk" class="bg-transparent border-2 border-white hover:bg-white hover:text-emerald-800 text-white font-bold py-3 px-8 rounded-lg text-center transition duration-300">
+                            <i class="fas fa-eye mr-2"></i>Lihat Produk
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                             alt="Produk Herbal" 
+                             class="rounded-2xl shadow-2xl w-full max-w-lg">
+                        <div class="absolute -bottom-4 -left-4 bg-white p-4 rounded-xl shadow-lg text-gray-800">
+                            <div class="flex items-center">
+                                <div class="bg-emerald-100 p-3 rounded-lg mr-3">
+                                    <i class="fas fa-truck text-emerald-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Gratis Ongkir</h4>
+                                    <p class="text-sm">Min. pembelian Rp 150.000</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Kategori Produk</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Temukan produk herbal sesuai kebutuhan kesehatan Anda</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Category 1 -->
+                <div class="bg-emerald-50 rounded-xl p-6 text-center hover:bg-emerald-100 transition duration-300 cursor-pointer">
+                    <div class="bg-emerald-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-heart text-emerald-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Kesehatan Jantung</h3>
+                    <p class="text-gray-600 text-sm">Produk untuk kesehatan jantung dan peredaran darah</p>
+                </div>
+                
+                <!-- Category 2 -->
+                <div class="bg-yellow-50 rounded-xl p-6 text-center hover:bg-yellow-100 transition duration-300 cursor-pointer">
+                    <div class="bg-yellow-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-brain text-yellow-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Kecerdasan Otak</h3>
+                    <p class="text-gray-600 text-sm">Herbal untuk meningkatkan daya ingat dan konsentrasi</p>
+                </div>
+                
+                <!-- Category 3 -->
+                <div class="bg-blue-50 rounded-xl p-6 text-center hover:bg-blue-100 transition duration-300 cursor-pointer">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-bone text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Tulang & Sendi</h3>
+                    <p class="text-gray-600 text-sm">Produk untuk kesehatan tulang dan persendian</p>
+                </div>
+                
+                <!-- Category 4 -->
+                <div class="bg-purple-50 rounded-xl p-6 text-center hover:bg-purple-100 transition duration-300 cursor-pointer">
+                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shield-alt text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Dayah Tahan Tubuh</h3>
+                    <p class="text-gray-600 text-sm">Herbal untuk meningkatkan imunitas tubuh</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="produk" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Produk Unggulan</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Produk terbaik kami dengan kualitas terjamin</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product 1 -->
+                <div class="product-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="relative">
+                        <img src="https://res.cloudinary.com/dk0z4ums3/image/upload/v1629694257/attached_image/mengenal-manfaat-kunyit-untuk-asam-lambung.jpg" 
+                             alt="Jamu Kunyit Asam" 
+                             class="w-full h-48 object-cover">
+                        <span class="absolute top-3 left-3 bg-red-500 text-white px-3 py-1 rounded-full text-xs font-bold">TERLARIS</span>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center mb-2">
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <span class="text-gray-500 text-sm ml-2">(128)</span>
+                        </div>
+                        <h3 class="font-bold text-lg mb-1">Jamu Kunyit Asam</h3>
+                        <p class="text-gray-600 text-sm mb-4">Untuk kesehatan pencernaan dan anti inflamasi alami</p>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <span class="text-emerald-600 font-bold text-xl">Rp 45.000</span>
+                                <span class="text-gray-400 text-sm line-through ml-2">Rp 55.000</span>
+                            </div>
+                            <button class="add-to-cart bg-emerald-600 text-white p-3 rounded-full hover:bg-emerald-700 transition duration-300"
+                                    data-product-id="1"
+                                    data-product-name="Jamu Kunyit Asam"
+                                    data-product-price="45000"
+                                    data-product-image="https://res.cloudinary.com/dk0z4ums3/image/upload/v1629694257/attached_image/mengenal-manfaat-kunyit-untuk-asam-lambung.jpg">
+                                <i class="fas fa-cart-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="relative">
+                        <img src="https://res.cloudinary.com/dk0z4ums3/image/upload/v1759293311/attached_image/madu-hitam-inilah-manfaat-dan-cara-aman-mengonsumsinya.jpg" 
+                             alt="Madu Hutan Asli" 
+                             class="w-full h-48 object-cover">
+                        <span class="absolute top-3 left-3 bg-emerald-500 text-white px-3 py-1 rounded-full text-xs font-bold">DISKON 20%</span>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center mb-2">
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <i class="fas fa-star-half-alt text-yellow-400 mr-1"></i>
+                            <span class="text-gray-500 text-sm ml-2">(94)</span>
+                        </div>
+                        <h3 class="font-bold text-lg mb-1">Madu Hutan Asli</h3>
+                        <p class="text-gray-600 text-sm mb-4">Madu murni dari hutan Kalimantan, 100% alami tanpa campuran</p>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <span class="text-emerald-600 font-bold text-xl">Rp 120.000</span>
+                                <span class="text-gray-400 text-sm line-through ml-2">Rp 150.000</span>
+                            </div>
+                            <button class="add-to-cart bg-emerald-600 text-white p-3 rounded-full hover:bg-emerald-700 transition duration-300"
+                                    data-product-id="2"
+                                    data-product-name="Madu Hutan Asli"
+                                    data-product-price="120000"
+                                    data-product-image="https://res.cloudinary.com/dk0z4ums3/image/upload/v1759293311/attached_image/madu-hitam-inilah-manfaat-dan-cara-aman-mengonsumsinya.jpg">
+                                <i class="fas fa-cart-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="Temulawak Instan" 
+                             class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center mb-2">
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <i class="far fa-star text-yellow-400 mr-1"></i>
+                            <span class="text-gray-500 text-sm ml-2">(76)</span>
+                        </div>
+                        <h3 class="font-bold text-lg mb-1">Temulawak Instan</h3>
+                        <p class="text-gray-600 text-sm mb-4">Meningkatkan nafsu makan dan kesehatan liver</p>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <span class="text-emerald-600 font-bold text-xl">Rp 35.000</span>
+                            </div>
+                            <button class="add-to-cart bg-emerald-600 text-white p-3 rounded-full hover:bg-emerald-700 transition duration-300"
+                                    data-product-id="3"
+                                    data-product-name="Temulawak Instan"
+                                    data-product-price="35000"
+                                    data-product-image="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80">
+                                <i class="fas fa-cart-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                             alt="Jahe Merah Instan" 
+                             class="w-full h-48 object-cover">
+                        <span class="absolute top-3 left-3 bg-blue-500 text-white px-3 py-1 rounded-full text-xs font-bold">BARU</span>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center mb-2">
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <span class="text-gray-500 text-sm ml-2">(52)</span>
+                        </div>
+                        <h3 class="font-bold text-lg mb-1">Jahe Merah Instan</h3>
+                        <p class="text-gray-600 text-sm mb-4">Menghangatkan tubuh dan meningkatkan daya tahan</p>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <span class="text-emerald-600 font-bold text-xl">Rp 40.000</span>
+                            </div>
+                            <button class="add-to-cart bg-emerald-600 text-white p-3 rounded-full hover:bg-emerald-700 transition duration-300"
+                                    data-product-id="4"
+                                    data-product-name="Jahe Merah Instan"
+                                    data-product-price="40000"
+                                    data-product-image="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80">
+                                <i class="fas fa-cart-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="produk.html" class="inline-flex items-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-8 rounded-lg transition duration-300">
+                    Lihat Semua Produk <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimoni -->
+    <section id="testimoni" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Apa Kata Pelanggan Kami</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Testimoni nyata dari pelanggan yang sudah merasakan manfaat produk kami</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimoni 1 -->
+                <div class="testimonial-card rounded-xl p-6 shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/32.jpg" 
+                             alt="Customer" 
+                             class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Sari Dewi</h4>
+                            <div class="flex">
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">
+                        "Jamu kunyit asamnya sangat membantu masalah pencernaan saya. Sekarang saya rutin minum setiap pagi. Terima kasih Herbal Fatih!"
+                    </p>
+                </div>
+                
+                <!-- Testimoni 2 -->
+                <div class="testimonial-card rounded-xl p-6 shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/men/54.jpg" 
+                             alt="Customer" 
+                             class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Budi Santoso</h4>
+                            <div class="flex">
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <i class="fas fa-star-half-alt text-yellow-400 mr-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">
+                        "Madu hutannya asli banget, berbeda dengan madu biasa. Anak-anak jadi jarang sakit sejak rutin minum madu ini setiap hari."
+                    </p>
+                </div>
+                
+                <!-- Testimoni 3 -->
+                <div class="testimonial-card rounded-xl p-6 shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/65.jpg" 
+                             alt="Customer" 
+                             class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Ratna Wijaya</h4>
+                            <div class="flex">
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">
+                        "Jahe merah instannya praktis dan enak. Cocok untuk cuaca dingin. Pengiriman cepat dan packing rapi. Recommended!"
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="tentang" class="py-16 bg-emerald-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Tentang Herbal Fatih" 
+                         class="rounded-2xl shadow-xl">
+                </div>
+                <div class="md:w-1/2 md:pl-12">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">Tentang Herbal Fatih</h2>
+                    <p class="text-gray-600 mb-4">
+                        Herbal Fatih didirikan dengan misi menghadirkan kesehatan alami melalui ramuan herbal Nusantara yang telah teruji manfaatnya.
+                    </p>
+                    <p class="text-gray-600 mb-6">
+                        Kami hanya menggunakan bahan-bahan berkualitas tinggi, diproses dengan standar kebersihan yang ketat, dan dikemas dengan baik untuk menjaga kualitas produk.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="flex items-center">
+                            <div class="bg-emerald-100 p-3 rounded-lg mr-4">
+                                <i class="fas fa-check-circle text-emerald-600 text-xl"></i>
+                            </div>
+                            <span class="font-medium">100% Bahan Alami</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="bg-emerald-100 p-3 rounded-lg mr-4">
+                                <i class="fas fa-check-circle text-emerald-600 text-xl"></i>
+                            </div>
+                            <span class="font-medium">Halal MUI</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="bg-emerald-100 p-3 rounded-lg mr-4">
+                                <i class="fas fa-check-circle text-emerald-600 text-xl"></i>
+                            </div>
+                            <span class="font-medium">Garansi Kualitas</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="bg-emerald-100 p-3 rounded-lg mr-4">
+                                <i class="fas fa-check-circle text-emerald-600 text-xl"></i>
+                            </div>
+                            <span class="font-medium">Gratis Ongkir</span>
+                        </div>
+                    </div>
+                    
+                    <a href="produk.html" class="inline-flex items-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-8 rounded-lg transition duration-300">
+                        Jelajahi Produk <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white pt-12 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div>
+                    <a href="index.html" class="flex items-center space-x-3 mb-6">
+                        <div class="bg-white p-2 rounded-lg">
+                            <i class="fas fa-leaf text-emerald-600 text-2xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold">Herbal Fatih</h2>
+                            <p class="text-emerald-300 text-sm">Sehat Alami Nusantara</p>
+                        </div>
+                    </a>
+                    <p class="text-gray-400 mb-6">
+                        Menyediakan produk herbal berkualitas untuk kesehatan keluarga Indonesia sejak 2015.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="bg-gray-700 p-2 rounded-full hover:bg-emerald-600 transition duration-300">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="bg-gray-700 p-2 rounded-full hover:bg-emerald-600 transition duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="bg-gray-700 p-2 rounded-full hover:bg-emerald-600 transition duration-300">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-xl font-bold mb-6">Tautan Cepat</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition duration-300"><i class="fas fa-chevron-right text-xs mr-2"></i> Beranda</a></li>
+                        <li><a href="produk.html" class="text-gray-400 hover:text-white transition duration-300"><i class="fas fa-chevron-right text-xs mr-2"></i> Produk</a></li>
+                        <li><a href="keranjang.html" class="text-gray-400 hover:text-white transition duration-300"><i class="fas fa-chevron-right text-xs mr-2"></i> Keranjang</a></li>
+                        <li><a href="#testimoni" class="text-gray-400 hover:text-white transition duration-300"><i class="fas fa-chevron-right text-xs mr-2"></i> Testimoni</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Kontak -->
+                <div>
+                    <h3 class="text-xl font-bold mb-6">Kontak Kami</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-emerald-400 mt-1 mr-3"></i>
+                            <span class="text-gray-400">Jl. Sehat No. 123, Jakarta Selatan</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-emerald-400 mr-3"></i>
+                            <span class="text-gray-400">(021) 1234-5678</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-emerald-400 mr-3"></i>
+                            <span class="text-gray-400">info@herbalfatih.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fab fa-whatsapp text-emerald-400 mr-3"></i>
+                            <span class="text-gray-400">0812-3456-7890</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Jam Operasional -->
+                <div>
+                    <h3 class="text-xl font-bold mb-6">Jam Operasional</h3>
+                    <div class="bg-gray-900 rounded-lg p-4">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-400">Senin - Jumat</span>
+                            <span>08:00 - 17:00</span>
+                        </div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-400">Sabtu</span>
+                            <span>08:00 - 15:00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Minggu</span>
+                            <span class="text-red-400">Libur</span>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <h4 class="font-bold mb-3">Metode Pembayaran</h4>
+                        <div class="flex space-x-2">
+                            <div class="bg-white p-2 rounded">
+                                <span class="font-bold text-blue-600">BCA</span>
+                            </div>
+                            <div class="bg-white p-2 rounded">
+                                <span class="font-bold text-green-600">BRI</span>
+                            </div>
+                            <div class="bg-white p-2 rounded">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/e/e0/QRIS_Logo.svg" alt="QRIS" class="h-6">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Toko Herbal Fatih. Hak Cipta Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Notification Toast -->
+    <div id="cart-toast" class="fixed bottom-4 right-4 bg-emerald-600 text-white p-4 rounded-lg shadow-xl hidden z-50 max-w-sm">
+        <div class="flex items-center">
+            <i class="fas fa-check-circle text-2xl mr-3"></i>
+            <div>
+                <h4 class="font-bold">Ditambahkan ke Keranjang!</h4>
+                <p id="toast-message" class="text-sm">Produk berhasil ditambahkan ke keranjang</p>
+            </div>
+            <button id="close-toast" class="ml-4 text-white hover:text-gray-200">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/cart.js"></script>
+    
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+        
+        // Toast Notification
+        const cartToast = document.getElementById('cart-toast');
+        const closeToastBtn = document.getElementById('close-toast');
+        
+        if (closeToastBtn) {
+            closeToastBtn.addEventListener('click', function() {
+                cartToast.classList.add('hidden');
+            });
+        }
+        
+        // Auto-hide toast after 5 seconds
+        function showToast(message) {
+            document.getElementById('toast-message').textContent = message;
+            cartToast.classList.remove('hidden');
+            
+            setTimeout(function() {
+                cartToast.classList.add('hidden');
+            }, 5000);
+        }
+        
+        // Add to cart buttons
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const productId = this.getAttribute('data-product-id');
+                const productName = this.getAttribute('data-product-name');
+                const productPrice = parseInt(this.getAttribute('data-product-price'));
+                const productImage = this.getAttribute('data-product-image');
+                
+                // Add to cart function from cart.js
+                addToCart({
+                    id: productId,
+                    name: productName,
+                    price: productPrice,
+                    image: productImage,
+                    quantity: 1
+                });
+                
+                // Show notification
+                showToast(`${productName} berhasil ditambahkan ke keranjang!`);
+                
+                // Animate button
+                this.innerHTML = '<i class="fas fa-check"></i>';
+                this.classList.add('bg-green-500');
+                this.classList.remove('bg-emerald-600');
+                
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-cart-plus"></i>';
+                    this.classList.remove('bg-green-500');
+                    this.classList.add('bg-emerald-600');
+                }, 1000);
+            });
+        });
+        
+        // Update cart count on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>
